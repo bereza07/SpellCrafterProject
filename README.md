@@ -1,8 +1,12 @@
 # SpellCrafter
 
-**English** · [Русский](README.ru.md)
+**English** · [Русский](README.ru.md) · [Architecture and implementation](docs/architecture.md)
 
 **Gameplay Programmer** · Unreal Engine 5.7 · C++ · Blueprints · Gameplay Ability System · UMG
+
+**[Download for Windows x64 · ZIP, 494 MiB](https://github.com/bereza07/SpellCrafterProject/releases/download/windows-2026-12-31/SpellCrafter-Windows-x64.zip)** · [Source code](Source/SpellCrafter) · [Release notes](https://github.com/bereza07/SpellCrafterProject/releases/tag/windows-2026-12-31)
+
+Extract the entire archive and run `SpellCrafter.exe` in the `SpellCrafter-Windows` folder. No Unreal Engine installation is required.
 
 SpellCrafter is a single-player, third-person action game. Players collect spell components as they fight through a castle. Combine **Projectile** and **Fire** to craft a fireball, add **MultiShot** to launch two at once, then add **Echo** to repeat the volley.
 
@@ -10,7 +14,13 @@ SpellCrafter is a single-player, third-person action game. Players collect spell
 
 **[Watch the 40-second gameplay reel](media/reel.mp4)** · [Crafting](media/craft.mp4) · [Drag & Drop](media/drag.mp4) · [Two fireballs](media/slots.mp4) · [Combat and loot](media/duel.mp4)
 
-I built the crafting system, spell modifiers and inventory UI. My main engineering challenge was letting players change an equipped spell while keeping its input binding and every other copy of the spell intact.
+I built the crafting system, spell modifiers and inventory UI. Players can change an equipped spell without losing its key binding.
+
+## Spell architecture
+
+How does the game match a shape and element to a spell? How does equipping a sigil change the next shot? Follow one fireball from the first pickup to impact.
+
+**[Crafting and modifiers in C++ and Blueprint →](docs/architecture.md)**
 
 ## Crafting a spell
 
@@ -48,6 +58,8 @@ The component then clears the input slots, notifies the UI and publishes `Tutori
 ## Combining modifiers
 
 **MultiShot** changes how many projectiles a cast creates and where they start. **Echo** schedules another volley. Since the repeat uses the same spawn logic, it inherits the extra projectile. In the inventory, these modifiers appear as *Splinter Sigil* and *Echoing Sigil*.
+
+[How MultiShot changes the projectile count →](docs/architecture.md#modifiers)
 
 ### Electric Nova with 8 modifiers
 
@@ -160,3 +172,13 @@ The loot subsystem filters entries by tags and enemy level, then adjusts their w
 I implemented inventory, spell library and spell bar persistence through a GameInstance subsystem. The current build has one combat level, so saving is disabled.
 
 </details>
+
+## Source and dependencies
+
+[Source/SpellCrafter](Source/SpellCrafter) contains the Unreal Engine 5.7 C++ project code. The [architecture walkthrough](docs/architecture.md) links directly to the pickup, crafting, spell bar, modifier and casting implementations.
+
+Browse the [abilities](Content/Abilities/PlayerSpells/Spells), [spell recipes](Content/Items/Data/Spells), [modifiers](Content/Items/Data/Modifiers), [UMG widgets](Content/UI/Player/Widgets) and [maps](Content/Levels/Maps).
+
+Compiling requires a UE 5.7 compatible copy of Epic’s GameplayMessageRouter plugin. Place it in `Plugins/GameplayMessageRouter` before generating project files. The tutorial system uses its `GameplayMessageRuntime` module.
+
+Third-party art, sound and animation packs are included in the playable build only. The public project may show missing asset references in the editor. To play the game, download the build at the top of this page.

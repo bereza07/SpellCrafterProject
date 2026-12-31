@@ -1,0 +1,29 @@
+*.uasset binary
+*.umap binary
+*.upk binary
+*.udk binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tga binary
+*.bmp binary
+*.fbx binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.exe binary
+*.dll binary
+*.cpp text eol=lf
+*.h   text eol=lf
+*.cs  text eol=lf
+*.uproject text eol=lf
+*.ini text eol=lf
+*.txt text eol=lf
+*.md  text eol=lf
+*.json text eol=lf
+*.xml text eol=lf
+*.gif binary
+*.mp4 binary

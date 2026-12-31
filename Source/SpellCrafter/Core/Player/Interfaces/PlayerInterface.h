@@ -1,0 +1,30 @@
+﻿// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "UObject/Interface.h"
+#include "SpellCrafter/Core/Player/Abilities/Spell/Data/Base/SpellBaseDataAsset.h"
+#include "PlayerInterface.generated.h"
+
+// This class does not need to be modified.
+UINTERFACE()
+class UPlayerInterface : public UInterface
+{
+	GENERATED_BODY()
+};
+
+class SPELLCRAFTER_API IPlayerInterface
+{
+	GENERATED_BODY()
+
+	// Add interface functions to this class. This is the class that will be inherited to implement this interface.
+public:
+	// TODO: switch to SpellUIInfo, too much data is passed otherwise
+	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
+	void PlayItemAddedNotify(const USpellBaseDataAsset* SpellData); 
+
+	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
+	void OnItemDropped();
+	
+};

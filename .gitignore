@@ -1,0 +1,42 @@
+# Unreal Engine
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.vscode/
+*.VC.db
+*.VC.opendb
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs
+*.pdb
+*.suo
+*.log
+*.tlog
+*.obj
+
+# Unreal auto-generated
+*.generated.h
+
+# User specific
+*.opensdf
+*.sdf
+*.suo
+*.user
+*.userprefs
+
+# Plugins temp
+Plugins/*/Intermediate/
+Plugins/*/Binaries/
+
+# Local IDE and packaging files
+.idea/
+*.sln
+*.slnx
+*.DotSettings.user
+Build/Windows/FileOpenOrder/
+*.zip
